@@ -947,9 +947,9 @@ export default function PixelLoveScroll({
                 </h3>
               </div>
 
-              <label className="flex flex-col items-center justify-center border-3 border-dashed border-[#E03A76] bg-[#FFF4F8] p-4 text-center cursor-pointer hover:bg-[#FFE8F1] transition">
-                <Upload className="w-6 h-6 text-[#E03A76]" />
-                <span className="font-pixel-ui mt-2 text-xs font-bold text-[#7A1942]">
+              <label className="w-full overflow-hidden flex flex-col items-center justify-center border-3 border-dashed border-[#E03A76] bg-[#FFF4F8] p-4 text-center cursor-pointer hover:bg-[#FFE8F1] transition">
+                <Upload className="w-6 h-6 text-[#E03A76] shrink-0" />
+                <span className="font-pixel-ui mt-2 text-xs font-bold text-[#7A1942] w-full max-w-full truncate block px-1">
                   {papFile
                     ? `TERPILIH: ${papFile.name}`
                     : "PILIH / AMBIL FOTO PAP KAMU 📸"}

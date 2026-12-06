@@ -83,6 +83,13 @@ create policy "Public can submit morning answers"
   to anon, authenticated
   with check (char_length(trim(answer_text)) > 0);
 
+-- Hak akses PostgreSQL eksplisit agar anon, authenticated, dan service_role
+-- dapat mengakses tabel sesuai kebijakan RLS di atas
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.slides, public.questions to anon, authenticated;
+grant insert on table public.answers to anon, authenticated;
+grant all on table public.slides, public.questions, public.answers to service_role;
+
 -- 5. Storage bucket untuk menyimpan foto-foto ucapan pagi
 insert into storage.buckets (id, name, public)
 values ('morning-photos', 'morning-photos', true)
