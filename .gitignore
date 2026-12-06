@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local raw media backups (already copied to public/)
+/foto ropid/
+/lagu untuk nisa/

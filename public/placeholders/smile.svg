@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bgSmile" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF3E4" />
+      <stop offset="55%" stop-color="#FFE0D6" />
+      <stop offset="100%" stop-color="#FFC7C2" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#FFD27D" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FFD27D" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" rx="48" fill="url(#bgSmile)" />
+  <circle cx="400" cy="400" r="340" fill="url(#sunGlow)" />
+
+  <!-- Decorative sparkles -->
+  <path d="M160 220 L172 248 L200 260 L172 272 L160 300 L148 272 L120 260 L148 248 Z" fill="#F4A259" opacity="0.85" />
+  <path d="M650 185 L658 205 L678 213 L658 221 L650 241 L642 221 L622 213 L642 205 Z" fill="#E8636A" opacity="0.75" />
+  <circle cx="620" cy="690" r="14" fill="#F4A259" opacity="0.45" />
+  <circle cx="185" cy="640" r="10" fill="#E8636A" opacity="0.4" />
+
+  <!-- Warm smiling sun character -->
+  <circle cx="400" cy="430" r="175" fill="#FFE08C" stroke="#F4A259" stroke-width="10" />
+  <!-- Sun rays -->
+  <g stroke="#F4A259" stroke-width="12" stroke-linecap="round">
+    <line x1="400" y1="185" x2="400" y2="225" />
+    <line x1="400" y1="635" x2="400" y2="675" />
+    <line x1="155" y1="430" x2="195" y2="430" />
+    <line x1="605" y1="430" x2="645" y2="430" />
+    <line x1="227" y1="257" x2="255" y2="285" />
+    <line x1="545" y1="575" x2="573" y2="603" />
+    <line x1="573" y1="257" x2="545" y2="285" />
+    <line x1="255" y1="575" x2="227" y2="603" />
+  </g>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="315" cy="462" rx="28" ry="16" fill="#FF9AA2" opacity="0.65" />
+  <ellipse cx="485" cy="462" rx="28" ry="16" fill="#FF9AA2" opacity="0.65" />
+
+  <!-- Happy curved eyes -->
+  <path d="M318 415 Q340 385 362 415" stroke="#4A2E28" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M438 415 Q460 385 482 415" stroke="#4A2E28" stroke-width="11" stroke-linecap="round" fill="none" />
+
+  <!-- Big warm smile -->
+  <path d="M342 478 Q400 540 458 478" stroke="#4A2E28" stroke-width="12" stroke-linecap="round" fill="none" />
+
+  <!-- Floating mini heart -->
+  <path d="M560 320 C560 302 584 294 596 309 C608 294 632 302 632 320 C632 346 596 368 596 368 C596 368 560 346 560 320 Z" fill="#E8636A" />
+
+  <!-- Helper pill -->
+  <rect x="145" y="845" width="510" height="68" rx="34" fill="#FFFFFF" fill-opacity="0.78" />
+  <text x="400" y="887" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#7B4B42">
+    Ganti dengan foto senyummu di /admin
+  </text>
+</svg>

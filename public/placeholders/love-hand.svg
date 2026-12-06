@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bgLove" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6E8" />
+      <stop offset="50%" stop-color="#FFD8DE" />
+      <stop offset="100%" stop-color="#FDE8D7" />
+    </linearGradient>
+    <linearGradient id="heartMain" x1="250" y1="260" x2="550" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A85" />
+      <stop offset="100%" stop-color="#E14D5C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" rx="48" fill="url(#bgLove)" />
+
+  <!-- Soft aura rings -->
+  <circle cx="400" cy="430" r="270" fill="#FFFFFF" fill-opacity="0.35" />
+  <circle cx="400" cy="430" r="205" fill="#FFFFFF" fill-opacity="0.45" />
+
+  <!-- Big main heart representing handsign love -->
+  <path d="M400 610 C400 610 215 495 215 362 C215 292 270 245 330 245 C368 245 390 267 400 288 C410 267 432 245 470 245 C530 245 585 292 585 362 C585 495 400 610 400 610 Z" fill="url(#heartMain)" />
+
+  <!-- Gloss highlight inside heart -->
+  <path d="M275 335 C275 305 300 285 330 285" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Cute handsign love emblem inside -->
+  <path d="M352 435 C352 405 385 392 400 416 C415 392 448 405 448 435 C448 475 400 508 400 508 C400 508 352 475 352 435 Z" fill="#FFF4F4" opacity="0.92" />
+
+  <!-- Small floating hearts -->
+  <path d="M180 265 C180 248 202 240 212 254 C222 240 244 248 244 265 C244 288 212 308 212 308 C212 308 180 288 180 265 Z" fill="#F4A259" opacity="0.85" />
+  <path d="M575 230 C575 216 593 210 601 221 C609 210 627 216 627 230 C627 248 601 264 601 264 C601 264 575 248 575 230 Z" fill="#E8636A" opacity="0.7" />
+  <path d="M585 620 C585 604 605 597 615 610 C625 597 645 604 645 620 C645 642 615 660 615 660 C615 660 585 642 585 620 Z" fill="#FF8C94" opacity="0.8" />
+
+  <!-- Helper pill -->
+  <rect x="115" y="845" width="570" height="68" rx="34" fill="#FFFFFF" fill-opacity="0.8" />
+  <text x="400" y="887" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#7B4B42">
+    Ganti dengan foto handsign love-mu di /admin
+  </text>
+</svg>

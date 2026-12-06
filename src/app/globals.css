@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff1f6;
+  --foreground: #5a1132;
+  --pixel-border: #7a1942;
+  --pixel-pink: #e03a76;
+  --pixel-pink-soft: #ff9dc3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-pixel-body), system-ui, sans-serif;
+  --font-display: var(--font-pixel-display), monospace;
+  --font-pixel-ui: var(--font-pixel-ui), monospace;
+  --font-pixel-body: var(--font-pixel-body), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-pixel-body);
+}
+
+.font-pixel-display {
+  font-family: var(--font-pixel-display), monospace;
+}
+
+.font-pixel-ui {
+  font-family: var(--font-pixel-ui), monospace;
+}
+
+.font-pixel-body {
+  font-family: var(--font-pixel-body), system-ui, sans-serif;
+}
+
+/* Background kotak buku tulis pink sesuai mockup */
+.pixel-grid-bg {
+  background-color: #fff2f7;
+  background-image:
+    linear-gradient(to right, rgba(224, 96, 148, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 96, 148, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Kotak pixel dengan border tebal dan shadow keras */
+.pixel-box {
+  border: 3px solid #7a1942;
+  box-shadow: 5px 5px 0px #7a1942;
+  border-radius: 0px;
+}
+
+.pixel-box-sm {
+  border: 2px solid #7a1942;
+  box-shadow: 3px 3px 0px #7a1942;
+  border-radius: 0px;
+}
+
+/* Tombol pixel interaktif */
+.pixel-btn {
+  border: 3px solid #7a1942;
+  box-shadow: 4px 4px 0px #7a1942;
+  border-radius: 0px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #7a1942;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #7a1942;
+}
+
+/* Stiker cutout foto Rofid */
+.pixel-sticker {
+  filter: drop-shadow(0 0 0 white) drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(0 4px 0 rgba(122, 25, 66, 0.35));
+}
+
+/* Outline text pixel tebal ala "MY LOVE" di mockup 3 */
+.pixel-text-outline {
+  text-shadow:
+    -3px -3px 0 #5a1132,
+     3px -3px 0 #5a1132,
+    -3px  3px 0 #5a1132,
+     3px  3px 0 #5a1132,
+     0px  5px 0 #7a1942;
+}
+
+.pixel-text-outline-white {
+  text-shadow:
+    -2px -2px 0 #ffffff,
+     2px -2px 0 #ffffff,
+    -2px  2px 0 #ffffff,
+     2px  2px 0 #ffffff,
+     3px  3px 0 rgba(122, 25, 66, 0.25);
 }

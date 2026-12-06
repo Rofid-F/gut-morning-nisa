@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bgMorning" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="55%" stop-color="#FFE4C4" />
+      <stop offset="100%" stop-color="#FFD4CB" />
+    </linearGradient>
+    <linearGradient id="sunOrb" x1="400" y1="160" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC857" />
+      <stop offset="100%" stop-color="#F4845F" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" rx="48" fill="url(#bgMorning)" />
+
+  <!-- Rising sun -->
+  <circle cx="400" cy="300" r="130" fill="url(#sunOrb)" />
+  <circle cx="400" cy="300" r="170" stroke="#FFD27D" stroke-width="6" stroke-dasharray="18 16" />
+
+  <!-- Soft clouds -->
+  <path d="M135 375 C135 348 158 328 186 330 C197 306 226 296 250 308 C272 308 290 326 290 348 C308 352 320 368 318 386 L135 386 Z" fill="#FFFFFF" fill-opacity="0.88" />
+  <path d="M485 395 C485 370 506 352 530 354 C542 332 570 324 592 336 C612 336 628 352 628 372 C644 376 655 390 652 406 L485 406 Z" fill="#FFFFFF" fill-opacity="0.82" />
+
+  <!-- Warm coffee / tea cup -->
+  <path d="M275 510 H505 V625 C505 688 455 735 390 735 C325 735 275 688 275 625 V510 Z" fill="#FFFFFF" stroke="#E7B89E" stroke-width="10" />
+  <path d="M505 538 H542 C572 538 592 560 592 590 C592 620 572 642 542 642 H505" stroke="#E7B89E" stroke-width="12" fill="none" stroke-linecap="round" />
+  <ellipse cx="390" cy="510" rx="115" ry="22" fill="#D48C6A" />
+
+  <!-- Heart latte art -->
+  <path d="M372 504 C372 496 383 493 390 499 C397 493 408 496 408 504 C408 514 390 523 390 523 C390 523 372 514 372 504 Z" fill="#FFF6EC" />
+
+  <!-- Steam -->
+  <path d="M335 462 Q318 432 338 402" stroke="#F4A259" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.7" />
+  <path d="M390 455 Q372 420 392 388" stroke="#E8636A" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.65" />
+  <path d="M445 462 Q428 432 448 402" stroke="#F4A259" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.7" />
+
+  <!-- Helper pill -->
+  <rect x="165" y="845" width="470" height="68" rx="34" fill="#FFFFFF" fill-opacity="0.8" />
+  <text x="400" y="887" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#7B4B42">
+    Tambah foto lainnya di /admin
+  </text>
+</svg>
