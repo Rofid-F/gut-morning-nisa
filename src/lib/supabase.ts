@@ -27,6 +27,15 @@ export function isSupabaseAdminConfigured(): boolean {
   );
 }
 
+function normalizeSupabaseUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  try {
+    return new URL(trimmed).origin;
+  } catch {
+    return trimmed.replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+  }
+}
+
 export function getSupabaseAnonClient(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -37,7 +46,7 @@ export function getSupabaseAnonClient(): SupabaseClient {
     );
   }
 
-  return createClient(url, anonKey, {
+  return createClient(normalizeSupabaseUrl(url), anonKey.trim(), {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
@@ -55,7 +64,7 @@ export function getSupabaseAdminClient(): SupabaseClient {
     );
   }
 
-  return createClient(url, serviceRoleKey, {
+  return createClient(normalizeSupabaseUrl(url), serviceRoleKey.trim(), {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
