@@ -1,38 +1,32 @@
 import type { Metadata } from "next";
-import { Pixelify_Sans, Press_Start_2P, Silkscreen } from "next/font/google";
+import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const pressStart2P = Press_Start_2P({
-  variable: "--font-pixel-display",
+const fredoka = Fredoka({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600", "700"],
 });
 
-const silkscreen = Silkscreen({
-  variable: "--font-pixel-ui",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const pixelifySans = Pixelify_Sans({
-  variable: "--font-pixel-body",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "A Little Love To Start Your Day — Untuk Nisa 💖",
+  title: "A Little Love To Start Your Day — Untuk Nisa 💙",
   description:
-    "Ucapan selamat pagi tema pixel spesial dari Rofid untuk Nisa tersayang.",
+    "Ucapan selamat pagi tema biru penuh animasi spesial dari Rofid untuk Nisa tersayang.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${pressStart2P.variable} ${silkscreen.variable} ${pixelifySans.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col pixel-grid-bg text-[#5A1132] selection:bg-[#FF8BB7] selection:text-white">
+      <body className="min-h-full flex flex-col sky-dream-bg text-[#0F2A5F] selection:bg-[#60A5FA] selection:text-white">
         {children}
       </body>
     </html>

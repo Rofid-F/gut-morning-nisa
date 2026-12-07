@@ -3,17 +3,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useRef, useState } from "react";
 import {
-  PixelBackgroundDecor,
-  type PixelBurstItem,
-} from "@/components/PixelArt";
-import PixelLoveScroll from "@/components/PixelLoveScroll";
-import PixelQuizGate from "@/components/PixelQuizGate";
+  BlueBackgroundDecor,
+  type BlueBurstItem,
+} from "@/components/BlueArt";
+import BlueLoveScroll from "@/components/BlueLoveScroll";
+import BlueQuizGate from "@/components/BlueQuizGate";
 
 type MainStage = "quiz" | "story";
 
 export default function MorningExperience() {
   const [stage, setStage] = useState<MainStage>("quiz");
-  const [bursts, setBursts] = useState<PixelBurstItem[]>([]);
+  const [bursts, setBursts] = useState<BlueBurstItem[]>([]);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
   const [musicBlocked, setMusicBlocked] = useState(false);
 
@@ -22,7 +22,7 @@ export default function MorningExperience() {
   const hasAutoPlayedFinale = useRef(false);
 
   const triggerHeartBurst = useCallback(() => {
-    const newBursts: PixelBurstItem[] = Array.from({ length: 6 }, (_, i) => {
+    const newBursts: BlueBurstItem[] = Array.from({ length: 6 }, (_, i) => {
       burstCounter.current += 1;
       const spread = (i - 2.5) * 34;
       return {
@@ -95,7 +95,7 @@ export default function MorningExperience() {
 
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden">
-      <PixelBackgroundDecor bursts={bursts} />
+      <BlueBackgroundDecor bursts={bursts} />
 
       <audio
         ref={audioRef}
@@ -115,7 +115,7 @@ export default function MorningExperience() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <PixelQuizGate
+            <BlueQuizGate
               onUnlockStory={handleUnlockStory}
               onTriggerHeart={triggerHeartBurst}
               onUserInteract={handleUserInteract}
@@ -129,7 +129,7 @@ export default function MorningExperience() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
           >
-            <PixelLoveScroll
+            <BlueLoveScroll
               isPlayingMusic={isPlayingMusic}
               musicBlocked={musicBlocked}
               onReachFinale={handleReachFinale}
