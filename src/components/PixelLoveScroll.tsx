@@ -84,6 +84,15 @@ export default function PixelLoveScroll({
     restDelta: 0.001,
   });
 
+  // Scene 4B: Pertanyaan Joging Pagi (sebelum Scene 5)
+  const [joggingText, setJoggingText] = useState("");
+  const [savingJogging, setSavingJogging] = useState(false);
+  const [joggingSent, setJoggingSent] = useState(false);
+  const [joggingStatus, setJoggingStatus] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
+
   // Scene 5: Jawaban Nisa mau ngapain aja hari ini
   const [planText, setPlanText] = useState("");
   const [savedPlanText, setSavedPlanText] = useState("");
@@ -185,6 +194,59 @@ export default function PixelLoveScroll({
       });
     } finally {
       setSavingPlan(false);
+    }
+  };
+
+  const handleSubmitJogging = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setJoggingStatus(null);
+    const trimmed = joggingText.trim();
+    if (!trimmed) {
+      setJoggingStatus({
+        type: "err",
+        text: "Ceritain dulu dong jogingnya tadi gimana 😜",
+      });
+      return;
+    }
+
+    setSavingJogging(true);
+    try {
+      const res = await fetch("/api/answers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mood: "Cerita Joging Pagi 🏃‍♀️",
+          answers: [
+            {
+              question_text: "gimana jogingnya pagi ini???",
+              answer_text: trimmed,
+              mood: "Cerita Joging Pagi 🏃‍♀️",
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setJoggingStatus({
+          type: "err",
+          text: data.error || "Gagal ngirim jawaban.",
+        });
+        return;
+      }
+
+      setJoggingSent(true);
+      onTriggerHeart();
+      setJoggingStatus({
+        type: "ok",
+        text: "jawaban sudah terkirim ke ropid yang gak diajak joging 🙂",
+      });
+    } catch {
+      setJoggingStatus({
+        type: "err",
+        text: "Koneksi error nih, coba kirim lagi yaa!",
+      });
+    } finally {
+      setSavingJogging(false);
     }
   };
 
@@ -632,6 +694,85 @@ export default function PixelLoveScroll({
                 className="object-contain object-bottom pixel-sticker"
               />
             </motion.div>
+          </div>
+        </motion.section>
+
+        {/* SCENE 4B: GIMANA JOGINGNYA PAGI INI??? (Foto 10 + Input Jawaban) */}
+        <motion.section
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="min-h-[88dvh] flex flex-col justify-center py-8"
+        >
+          <div className="relative flex flex-col items-center">
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-56 h-64 sm:w-64 sm:h-72 -mb-4 z-10"
+            >
+              <Image
+                src="/photos/10.png"
+                alt="Rofid nanya joging pagi"
+                fill
+                unoptimized
+                className="object-contain object-bottom pixel-sticker"
+              />
+            </motion.div>
+
+            <form
+              onSubmit={handleSubmitJogging}
+              className="pixel-box w-full bg-white p-5 z-20"
+            >
+              <div className="pixel-box-sm bg-[#E03A76] px-3.5 py-2.5 text-white mb-3">
+                <p className="font-pixel-ui text-[10px] uppercase tracking-wider text-[#FFE0EC]">
+                  YANG BARU PULANG JOGING 🏃‍♀️☀️
+                </p>
+                <h3 className="font-pixel-body mt-1 text-lg sm:text-xl font-bold leading-snug">
+                  gimana jogingnya pagi ini???
+                </h3>
+              </div>
+
+              <textarea
+                rows={3}
+                value={joggingText}
+                onChange={(e) => setJoggingText(e.target.value)}
+                placeholder="Seru gak jogingnya pagi ini...?"
+                className="w-full border-3 border-[#7A1942] bg-[#FFF8FB] p-3 font-pixel-body text-base text-[#5A1132] placeholder:text-[#BA7993] focus:outline-none focus:bg-white resize-none"
+              />
+
+              {joggingStatus && (
+                <p
+                  className={`mt-2 font-pixel-body text-sm font-bold ${
+                    joggingStatus.type === "ok"
+                      ? "text-[#15803D]"
+                      : "text-[#D11A48]"
+                  }`}
+                >
+                  {joggingStatus.text}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={savingJogging}
+                className="pixel-btn mt-3 w-full bg-[#E03A76] text-white py-3 px-4 font-pixel-ui text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
+              >
+                {savingJogging ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    MENGIRIM...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    {joggingSent
+                      ? "UPDATE CERITA JOGING 💌"
+                      : "KIRIM JAWABAN 💌"}
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </motion.section>
 

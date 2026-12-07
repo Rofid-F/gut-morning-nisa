@@ -52,7 +52,12 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
         wrongSubtext: "hari ini joging aja gak ngajak",
       },
       { id: "q2-b", label: "Nonton", isCorrect: true },
-      { id: "q2-c", label: "Main game", isCorrect: false },
+      {
+        id: "q2-c",
+        label: "Main game",
+        isCorrect: false,
+        wrongPopup: "kenal dk sih kau ni samo am...",
+      },
     ],
   },
   {
