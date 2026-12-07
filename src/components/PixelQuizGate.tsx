@@ -10,6 +10,7 @@ interface QuizOption {
   label: string;
   isCorrect: boolean;
   wrongPopup?: string;
+  wrongSubtext?: string;
 }
 
 interface QuizQuestion {
@@ -31,7 +32,12 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
         isCorrect: false,
         wrongPopup: "jangan menghina dek!!",
       },
-      { id: "q1-c", label: "Sayur sayuran", isCorrect: false },
+      {
+        id: "q1-c",
+        label: "Sayur sayuran",
+        isCorrect: false,
+        wrongPopup: "apo cubo, itu bae dak tau",
+      },
     ],
   },
   {
@@ -43,6 +49,7 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
         label: "Olahraga",
         isCorrect: false,
         wrongPopup: "syudududu",
+        wrongSubtext: "hari ini joging aja gak ngajak",
       },
       { id: "q2-b", label: "Nonton", isCorrect: true },
       { id: "q2-c", label: "Main game", isCorrect: false },
@@ -76,7 +83,10 @@ export default function PixelQuizGate({
 
   // State merah & shake sesaat saat jawaban salah
   const [wrongFlashId, setWrongFlashId] = useState<string | null>(null);
-  const [specialPopup, setSpecialPopup] = useState<string | null>(null);
+  const [specialPopup, setSpecialPopup] = useState<{
+    title: string;
+    subtitle?: string;
+  } | null>(null);
   const [shakeCount, setShakeCount] = useState(0);
 
   // State pilihan benar (single atau multi untuk q3)
@@ -110,13 +120,17 @@ export default function PixelQuizGate({
         window.clearTimeout(wrongTimerRef.current);
       }
       setWrongFlashId(option.id);
-      setSpecialPopup(option.wrongPopup ?? null);
+      setSpecialPopup(
+        option.wrongPopup
+          ? { title: option.wrongPopup, subtitle: option.wrongSubtext }
+          : null
+      );
       setShakeCount((c) => c + 1);
 
       wrongTimerRef.current = window.setTimeout(() => {
         setWrongFlashId(null);
         setSpecialPopup(null);
-      }, 1200);
+      }, 1500);
       return;
     }
 
@@ -174,8 +188,13 @@ export default function PixelQuizGate({
           >
             <div className="pixel-box bg-[#FF2E54] text-white px-5 py-3.5 text-center">
               <p className="font-pixel-display text-xs sm:text-sm leading-relaxed">
-                {specialPopup}
+                {specialPopup.title}
               </p>
+              {specialPopup.subtitle && (
+                <p className="font-pixel-body mt-1.5 text-xs sm:text-sm font-semibold text-[#FFE0EC]">
+                  {specialPopup.subtitle}
+                </p>
+              )}
             </div>
           </motion.div>
         )}
