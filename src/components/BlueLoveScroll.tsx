@@ -867,7 +867,7 @@ export default function BlueLoveScroll({
                     {isPlayingMusic ? "♪ lagi mutar..." : "♪ lagu buat nisa"}
                   </p>
                   <p className="text-sm font-bold text-[#162447] truncate">
-                    Stephen Sanchez — Until I Found You
+                    Bruno Mars — Marry You
                   </p>
                 </div>
 
