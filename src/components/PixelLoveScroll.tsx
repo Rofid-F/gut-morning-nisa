@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AnimatePresence,
   motion,
   useInView,
   useScroll,
@@ -51,6 +52,23 @@ const UNIVERSE_STARS = [
   { id: 6, left: "72%", top: "74%", delay: 0.6 },
 ];
 
+const DODGE_POSITIONS = [
+  { x: 0, y: 0, rotate: 0 },
+  { x: 62, y: -8, rotate: 7 },
+  { x: -64, y: 24, rotate: -8 },
+  { x: 54, y: 36, rotate: 5 },
+  { x: -56, y: -10, rotate: -6 },
+  { x: 68, y: 16, rotate: 9 },
+  { x: -62, y: 38, rotate: -7 },
+];
+
+const DODGE_TAUNTS = [
+  "Wleee gak kenaa 😜",
+  "Gabisa dipencet wleee 😝",
+  "Pencet AYOKKK aja dong ayang 🥺",
+  "Eitsss lariii 🏃💨",
+];
+
 export default function PixelLoveScroll({
   isPlayingMusic,
   musicBlocked,
@@ -84,6 +102,18 @@ export default function PixelLoveScroll({
     type: "ok" | "err";
     text: string;
   } | null>(null);
+
+  // Scene Apology & Date Invite (disisipkan setelah Scene 12)
+  const [dateAccepted, setDateAccepted] = useState(false);
+  const [dodgeIndex, setDodgeIndex] = useState(0);
+  const [dateChoice, setDateChoice] = useState<"rumah" | "keluar" | null>(null);
+  const [outingSuggestion, setOutingSuggestion] = useState("");
+  const [savingDateChoice, setSavingDateChoice] = useState(false);
+  const [dateStatus, setDateStatus] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
+  const dateFollowupRef = useRef<HTMLElement | null>(null);
 
   // Scene 16 Finale intersection trigger
   const finaleRef = useRef<HTMLElement | null>(null);
@@ -214,6 +244,93 @@ export default function PixelLoveScroll({
     } finally {
       setUploadingPap(false);
     }
+  };
+
+  const handleDodgeButton = () => {
+    setDodgeIndex((prev) => prev + 1);
+  };
+
+  const handleAcceptDate = () => {
+    setDateAccepted(true);
+    onTriggerHeart();
+    window.setTimeout(() => {
+      dateFollowupRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 240);
+  };
+
+  const submitDateAnswer = async (
+    choice: "rumah" | "keluar",
+    answerText: string
+  ) => {
+    setDateStatus(null);
+    setSavingDateChoice(true);
+    try {
+      const res = await fetch("/api/answers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mood: "Kencan Permintaan Maaf 💖",
+          answers: [
+            {
+              question_text:
+                choice === "rumah"
+                  ? "yeayyyyyy, kemana yaaa kita enaknya?"
+                  : "yeayyyyyy, kemana yaaa kita enaknya? (Keluar)",
+              answer_text: answerText,
+              mood: "Kencan Permintaan Maaf 💖",
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDateStatus({
+          type: "err",
+          text: data.error || "Gagal ngirim pilihan kencan.",
+        });
+        return;
+      }
+      onTriggerHeart();
+      setDateStatus({
+        type: "ok",
+        text:
+          choice === "rumah"
+            ? data.isDemoMode
+              ? "Tercatat: Main di rumah 🏠💖 (Mode Pratinjau)"
+              : "Siappp! Main di rumah bareng ayang udah kekirim ke Rofid 🏠💖"
+            : data.isDemoMode
+              ? "Saran tempat keluar udah tercatat 💖 (Mode Pratinjau)"
+              : "Saran tempat keluar kamu udah masuk ke Rofid!! Gasss 🚗💖",
+      });
+    } catch {
+      setDateStatus({
+        type: "err",
+        text: "Koneksi bermasalah nih, coba kirim lagi yaa!",
+      });
+    } finally {
+      setSavingDateChoice(false);
+    }
+  };
+
+  const handlePickHomeDate = () => {
+    setDateChoice("rumah");
+    submitDateAnswer("rumah", "Main di rumah 🏠");
+  };
+
+  const handleSubmitOuting = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = outingSuggestion.trim();
+    if (!trimmed) {
+      setDateStatus({
+        type: "err",
+        text: "Kasih saran tempatnya dulu dong ayang 🥺✨",
+      });
+      return;
+    }
+    submitDateAnswer("keluar", `Keluar — Saran Nisa: ${trimmed}`);
   };
 
   return (
@@ -878,6 +995,302 @@ export default function PixelLoveScroll({
             </div>
           </div>
         </motion.section>
+
+        {/* SCENE 12A: MAAF YAA UNTUK SEMALAM AKU MENGHILANG TANPA KABAR (Foto 9) */}
+        <motion.section
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="min-h-[82dvh] flex flex-col justify-center py-8"
+        >
+          <div className="pixel-box bg-[#FFF5F9] p-5 flex flex-col items-center text-center">
+            <motion.div
+              animate={{ y: [0, 4, 0] }}
+              transition={{ duration: 2.4, repeat: Infinity }}
+              className="relative w-64 h-72 sm:w-72 sm:h-80"
+            >
+              <Image
+                src="/photos/9.png"
+                alt="Rofid nunduk minta maaf"
+                fill
+                unoptimized
+                className="object-contain object-bottom pixel-sticker"
+              />
+            </motion.div>
+
+            <div className="pixel-box-sm mt-3 bg-white px-4 py-3">
+              <p className="font-pixel-body text-lg sm:text-xl font-bold leading-snug text-[#7A1942]">
+                maaf yaa untuk semalam aku menghilang tanpa kabar 🥺💔
+              </p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* SCENE 12B: AKUUUUUUU (Foto 8) */}
+        <motion.section
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
+          className="min-h-[76dvh] flex flex-col justify-center py-8"
+        >
+          <div className="flex flex-col items-center text-center">
+            <motion.div
+              animate={{ scale: [1, 1.05, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity }}
+              className="pixel-box-sm bg-white px-6 py-3 mb-2"
+            >
+              <h2 className="font-pixel-display text-lg sm:text-xl text-[#C82362]">
+                AKUUUUUUU... 👉👈
+              </h2>
+            </motion.div>
+
+            <div className="relative w-72 h-80 sm:w-80 sm:h-88">
+              <Image
+                src="/photos/8.png"
+                alt="Rofid canggung akuuuuuuu"
+                fill
+                unoptimized
+                className="object-contain object-bottom pixel-sticker"
+              />
+            </div>
+          </div>
+        </motion.section>
+
+        {/* SCENE 12C: BINGGUNG GIMANA MAU NGOMONGNYA (Foto 1) */}
+        <motion.section
+          initial={{ opacity: 0, x: -35 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
+          className="min-h-[80dvh] flex flex-col justify-center py-8"
+        >
+          <div className="flex flex-col items-center text-center">
+            <motion.div
+              animate={{ rotate: [-2, 2, -2], y: [0, -4, 0] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-64 h-72 sm:w-72 sm:h-80"
+            >
+              <Image
+                src="/photos/1.png"
+                alt="Rofid bingung gimana ngomongnya"
+                fill
+                unoptimized
+                className="object-contain object-bottom pixel-sticker"
+              />
+            </motion.div>
+
+            <div className="pixel-box mt-2 bg-white px-5 py-3.5">
+              <p className="font-pixel-body text-lg sm:text-xl font-bold text-[#7A1942]">
+                binggung gimana mau ngomongnya... 😵‍💫💭
+              </p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* SCENE 12D: JADI SEBAGAI PERMINTAAN MAAFKU KITA KELUAR YOKKKKKK (Foto 11 + Tombol Kabur) */}
+        <motion.section
+          initial={{ opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ type: "spring", stiffness: 180 }}
+          className="min-h-[88dvh] flex flex-col justify-center py-8"
+        >
+          <div className="flex flex-col items-center">
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity }}
+              className="relative w-60 h-68 sm:w-68 sm:h-76 -mb-4 z-10"
+            >
+              <motion.div
+                animate={{
+                  opacity: [0, 1, 1, 0],
+                  scale: [0.3, 1.2, 1, 0.3],
+                  y: [10, -10, -20],
+                }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-4 top-6 z-20"
+              >
+                <PixelHeart className="w-8 h-8" />
+              </motion.div>
+              <Image
+                src="/photos/11.png"
+                alt="Rofid ajak keluar minta maaf"
+                fill
+                unoptimized
+                className="object-contain object-bottom pixel-sticker"
+              />
+            </motion.div>
+
+            <div className="pixel-box w-full bg-white p-5 z-20 text-center">
+              <div className="pixel-box-sm bg-[#E03A76] px-4 py-3 text-white mb-4">
+                <p className="font-pixel-body text-lg sm:text-xl font-bold leading-snug">
+                  jadi sebagai permintaan maafku kita keluar yokkkkkk 🥺💖
+                </p>
+              </div>
+
+              {!dateAccepted ? (
+                <div className="flex flex-col items-center">
+                  <motion.button
+                    type="button"
+                    animate={{ scale: Math.min(1 + dodgeIndex * 0.06, 1.22) }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleAcceptDate}
+                    className="pixel-btn w-full bg-[#E03A76] text-white py-3.5 px-5 font-pixel-ui text-sm sm:text-base font-bold uppercase cursor-pointer"
+                  >
+                    AYOKKK 💖
+                  </motion.button>
+
+                  {dodgeIndex > 0 && (
+                    <p className="font-pixel-body mt-2.5 text-xs font-bold text-[#C82362]">
+                      {DODGE_TAUNTS[(dodgeIndex - 1) % DODGE_TAUNTS.length]}
+                    </p>
+                  )}
+
+                  <div className="relative h-24 w-full flex items-start justify-center pt-4 overflow-visible">
+                    <motion.button
+                      type="button"
+                      animate={DODGE_POSITIONS[dodgeIndex % DODGE_POSITIONS.length]}
+                      transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                      onMouseEnter={handleDodgeButton}
+                      onTouchStart={(e) => {
+                        e.preventDefault();
+                        handleDodgeButton();
+                      }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleDodgeButton();
+                      }}
+                      className="pixel-btn bg-white text-[#7A1942] px-4 py-2 font-pixel-ui text-xs font-bold cursor-pointer select-none"
+                    >
+                      gak mau ahh 😒
+                    </motion.button>
+                  </div>
+                </div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="pixel-box-sm bg-[#DCFCE7] px-4 py-3 font-pixel-ui text-xs sm:text-sm font-bold text-[#166534]"
+                >
+                  ✓ YEAYYY KAMU PILIH AYOKKK!! SCROLL DIKIT KE BAWAH YAA 💖
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* SCENE 12E: YEAYYYYYY, KEMANA YAAA KITA ENAKNYA (Muncul setelah AYOKKK diklik) */}
+        <AnimatePresence>
+          {dateAccepted && (
+            <motion.section
+              ref={dateFollowupRef}
+              initial={{ opacity: 0, y: 36, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ type: "spring", stiffness: 180 }}
+              className="min-h-[86dvh] flex flex-col justify-center py-8"
+            >
+              <div className="flex flex-col items-center">
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="relative w-60 h-68 sm:w-68 sm:h-76 -mb-4 z-10"
+                >
+                  <PixelSparkle className="w-6 h-6 absolute left-2 top-6 animate-pulse" />
+                  <PixelSparkle className="w-6 h-6 absolute right-2 top-6 animate-pulse" />
+                  <Image
+                    src="/photos/15.png"
+                    alt="Rofid seneng banget diajak keluar"
+                    fill
+                    unoptimized
+                    className="object-contain object-bottom pixel-sticker"
+                  />
+                </motion.div>
+
+                <div className="pixel-box w-full bg-white p-5 z-20">
+                  <div className="pixel-box-sm bg-[#E03A76] px-4 py-3 text-white mb-4 text-center">
+                    <h3 className="font-pixel-body text-lg sm:text-xl font-bold leading-snug">
+                      yeayyyyyy, kemana yaaa kita enaknya. 🥰✨
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      disabled={savingDateChoice}
+                      onClick={handlePickHomeDate}
+                      className={`pixel-btn py-3 px-3 font-pixel-ui text-xs font-bold cursor-pointer ${
+                        dateChoice === "rumah"
+                          ? "bg-[#4ADE80] text-[#14532D]"
+                          : "bg-white text-[#7A1942] hover:bg-[#FFE6F0]"
+                      }`}
+                    >
+                      🏠 Main di rumah
+                    </button>
+                    <button
+                      type="button"
+                      disabled={savingDateChoice}
+                      onClick={() => {
+                        setDateChoice("keluar");
+                        setDateStatus(null);
+                      }}
+                      className={`pixel-btn py-3 px-3 font-pixel-ui text-xs font-bold cursor-pointer ${
+                        dateChoice === "keluar"
+                          ? "bg-[#E03A76] text-white"
+                          : "bg-white text-[#7A1942] hover:bg-[#FFE6F0]"
+                      }`}
+                    >
+                      🚗 Keluar
+                    </button>
+                  </div>
+
+                  {dateChoice === "keluar" && (
+                    <form onSubmit={handleSubmitOuting} className="mt-4 space-y-3">
+                      <textarea
+                        rows={3}
+                        value={outingSuggestion}
+                        onChange={(e) => setOutingSuggestion(e.target.value)}
+                        placeholder="Kasih saran dong kita enaknya keluar kemana ayang? 🥺✨"
+                        className="w-full border-3 border-[#7A1942] bg-[#FFF8FB] p-3 font-pixel-body text-sm sm:text-base text-[#5A1132] placeholder:text-[#BA7993] focus:outline-none focus:bg-white resize-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={savingDateChoice}
+                        className="pixel-btn w-full bg-[#E03A76] text-white py-3 px-4 font-pixel-ui text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
+                      >
+                        {savingDateChoice ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            MENGIRIM...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4" />
+                            KIRIM SARAN KE ROPID 💌
+                          </>
+                        )}
+                      </button>
+                    </form>
+                  )}
+
+                  {dateStatus && (
+                    <p
+                      className={`mt-3 font-pixel-body text-sm font-bold text-center ${
+                        dateStatus.type === "ok"
+                          ? "text-[#15803D]"
+                          : "text-[#D11A48]"
+                      }`}
+                    >
+                      {dateStatus.text}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
 
         {/* SCENE 13: SEBELUM AKU PERGIIIII (Foto 19) */}
         <motion.section
