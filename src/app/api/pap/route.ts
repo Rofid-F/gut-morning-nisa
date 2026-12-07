@@ -24,6 +24,57 @@ function getSafeExtension(fileName: string, mimeType: string): string {
   return map[mimeType] || "jpg";
 }
 
+async function sendPapNotification({
+  photoUrl,
+  caption,
+  origin,
+}: {
+  photoUrl: string;
+  caption: string;
+  origin: string;
+}) {
+  const tasks: Promise<unknown>[] = [];
+
+  const ntfyTopic = process.env.NTFY_TOPIC?.trim();
+  if (ntfyTopic) {
+    tasks.push(
+      fetch(`https://ntfy.sh/${encodeURIComponent(ntfyTopic)}`, {
+        method: "POST",
+        headers: {
+          Title: "PAP Baru Dari Nisa!",
+          Priority: "high",
+          Tags: "camera_flash,blue_heart",
+          Attach: photoUrl,
+          Click: `${origin}/admin`,
+        },
+        body: `Nisa baru kirim PAP!\nNote: ${caption}`,
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => undefined)
+    );
+  }
+
+  const tgToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const tgChatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  if (tgToken && tgChatId) {
+    tasks.push(
+      fetch(`https://api.telegram.org/bot${tgToken}/sendPhoto`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: tgChatId,
+          photo: photoUrl,
+          caption: `📸 Nisa baru kirim PAP!\n\nNote: ${caption}\n\nLihat di admin: ${origin}/admin`,
+        }),
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => undefined)
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
+  }
+}
+
 export async function POST(request: Request) {
   let formData: FormData;
   try {
@@ -110,6 +161,15 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    let origin = "https://gut-morning-nisa.vercel.app";
+    try {
+      origin = new URL(request.url).origin;
+    } catch {
+      // fallback default origin
+    }
+
+    await sendPapNotification({ photoUrl, caption, origin });
 
     return NextResponse.json({
       ok: true,

@@ -21,103 +21,105 @@ body {
   font-family: var(--font-sans);
 }
 
-.font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
-}
+@layer components {
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
 
-.font-hand {
-  font-family: var(--font-hand), cursive, sans-serif;
-}
+  .font-hand {
+    font-family: var(--font-hand), cursive, sans-serif;
+  }
 
-/* Kertas buku tulis biru bergaris */
-.notebook-blue-bg {
-  background-color: #f4f8ff;
-  background-image:
-    linear-gradient(
-      to right,
-      transparent 0px,
-      transparent 28px,
-      rgba(96, 165, 250, 0.22) 28px,
-      rgba(96, 165, 250, 0.22) 30px,
-      transparent 30px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 31px,
-      rgba(59, 130, 246, 0.13) 31px,
-      rgba(59, 130, 246, 0.13) 32px
+  /* Kertas buku tulis biru bergaris */
+  .notebook-blue-bg {
+    background-color: #f4f8ff;
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 28px,
+        rgba(96, 165, 250, 0.22) 28px,
+        rgba(96, 165, 250, 0.22) 30px,
+        transparent 30px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(59, 130, 246, 0.13) 31px,
+        rgba(59, 130, 246, 0.13) 32px
+      );
+  }
+
+  /* Kartu zine / kliping kertas indie border tinta navy */
+  .zine-card {
+    background-color: #ffffff;
+    border: 2.5px solid #162447;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0px #1e3a8a;
+  }
+
+  /* Sticky note kuning krem */
+  .sticky-note-yellow {
+    background-color: #fff7cc;
+    border: 2px solid #162447;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0px #1e3a8a;
+  }
+
+  /* Sticky note biru muda */
+  .sticky-note-blue {
+    background-color: #dcebff;
+    border: 2px solid #162447;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0px #1e3a8a;
+  }
+
+  /* Pita selotip washi biru diagonal */
+  .washi-tape {
+    background-color: rgba(147, 197, 253, 0.72);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.35),
+      rgba(255, 255, 255, 0.35) 6px,
+      transparent 6px,
+      transparent 12px
     );
-}
+    border-left: 1.5px dashed rgba(22, 36, 71, 0.28);
+    border-right: 1.5px dashed rgba(22, 36, 71, 0.28);
+  }
 
-/* Kartu zine / kliping kertas indie border tinta navy */
-.zine-card {
-  background-color: #ffffff;
-  border: 2.5px solid #162447;
-  border-radius: 18px;
-  box-shadow: 5px 5px 0px #1e3a8a;
-}
+  /* Tombol cetak tinta indie */
+  .zine-btn {
+    border: 2.5px solid #162447;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0px #162447;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
 
-/* Sticky note kuning krem */
-.sticky-note-yellow {
-  background-color: #fff7cc;
-  border: 2px solid #162447;
-  border-radius: 6px;
-  box-shadow: 4px 4px 0px #1e3a8a;
-}
+  .zine-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px #162447;
+  }
 
-/* Sticky note biru muda */
-.sticky-note-blue {
-  background-color: #dcebff;
-  border: 2px solid #162447;
-  border-radius: 6px;
-  box-shadow: 4px 4px 0px #1e3a8a;
-}
+  .zine-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #162447;
+  }
 
-/* Pita selotip washi biru diagonal */
-.washi-tape {
-  background-color: rgba(147, 197, 253, 0.72);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0.35) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-  border-left: 1.5px dashed rgba(22, 36, 71, 0.28);
-  border-right: 1.5px dashed rgba(22, 36, 71, 0.28);
-}
+  /* Stiker cutout Rofid dengan tepi putih + bayangan cetak navy */
+  .rofid-sticker {
+    filter: drop-shadow(0 0 0 #ffffff) drop-shadow(3px 0 0 #ffffff)
+      drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 -3px 0 #ffffff)
+      drop-shadow(0 5px 0 rgba(22, 36, 71, 0.26));
+  }
 
-/* Tombol cetak tinta indie */
-.zine-btn {
-  border: 2.5px solid #162447;
-  border-radius: 14px;
-  box-shadow: 4px 4px 0px #162447;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.zine-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #162447;
-}
-
-.zine-btn:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0px #162447;
-}
-
-/* Stiker cutout Rofid dengan tepi putih + bayangan cetak navy */
-.rofid-sticker {
-  filter: drop-shadow(0 0 0 #ffffff) drop-shadow(3px 0 0 #ffffff)
-    drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 -3px 0 #ffffff)
-    drop-shadow(0 5px 0 rgba(22, 36, 71, 0.26));
-}
-
-.zine-title-shadow {
-  text-shadow:
-    -2px -2px 0 #ffffff,
-    2px -2px 0 #ffffff,
-    -2px 2px 0 #ffffff,
-    2px 2px 0 #ffffff,
-    0px 4px 0 rgba(30, 58, 138, 0.22);
+  .zine-title-shadow {
+    text-shadow:
+      -2px -2px 0 #ffffff,
+      2px -2px 0 #ffffff,
+      -2px 2px 0 #ffffff,
+      2px 2px 0 #ffffff,
+      0px 4px 0 rgba(30, 58, 138, 0.22);
+  }
 }
