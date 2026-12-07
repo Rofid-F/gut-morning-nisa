@@ -9,6 +9,7 @@ interface QuizOption {
   id: string;
   label: string;
   isCorrect: boolean;
+  wrongPopup?: string;
 }
 
 interface QuizQuestion {
@@ -24,7 +25,12 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
     question: "Apa makanan favorite rofid?",
     options: [
       { id: "q1-a", label: "Ayam", isCorrect: true },
-      { id: "q1-b", label: "Ikan tongkol", isCorrect: false },
+      {
+        id: "q1-b",
+        label: "Ikan tongkol",
+        isCorrect: false,
+        wrongPopup: "jangan menghina dek!!",
+      },
       { id: "q1-c", label: "Sayur sayuran", isCorrect: false },
     ],
   },
@@ -32,7 +38,12 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "q2",
     question: "Apa hobi favorite rofid?",
     options: [
-      { id: "q2-a", label: "Olahraga", isCorrect: false },
+      {
+        id: "q2-a",
+        label: "Olahraga",
+        isCorrect: false,
+        wrongPopup: "syudududu",
+      },
       { id: "q2-b", label: "Nonton", isCorrect: true },
       { id: "q2-c", label: "Main game", isCorrect: false },
     ],
@@ -65,6 +76,7 @@ export default function PixelQuizGate({
 
   // State merah & shake sesaat saat jawaban salah
   const [wrongFlashId, setWrongFlashId] = useState<string | null>(null);
+  const [specialPopup, setSpecialPopup] = useState<string | null>(null);
   const [shakeCount, setShakeCount] = useState(0);
 
   // State pilihan benar (single atau multi untuk q3)
@@ -98,11 +110,13 @@ export default function PixelQuizGate({
         window.clearTimeout(wrongTimerRef.current);
       }
       setWrongFlashId(option.id);
+      setSpecialPopup(option.wrongPopup ?? null);
       setShakeCount((c) => c + 1);
 
       wrongTimerRef.current = window.setTimeout(() => {
         setWrongFlashId(null);
-      }, 900);
+        setSpecialPopup(null);
+      }, 1200);
       return;
     }
 
@@ -127,12 +141,14 @@ export default function PixelQuizGate({
 
     // Soal 1 & 2 (single correct answer)
     setWrongFlashId(null);
+    setSpecialPopup(null);
     setCorrectOptionId(option.id);
     onTriggerHeart();
 
     window.setTimeout(() => {
       setQuestionIndex((idx) => idx + 1);
       setWrongFlashId(null);
+      setSpecialPopup(null);
       setCorrectOptionId(null);
       setSelectedMultiIds([]);
     }, 650);
@@ -140,6 +156,31 @@ export default function PixelQuizGate({
 
   return (
     <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center px-4 pt-5 pb-12 min-h-[100dvh] justify-between">
+      {/* Pop-up khusus sesaat untuk pilihan tertentu (Ikan tongkol / Olahraga) */}
+      <AnimatePresence>
+        {specialPopup && (
+          <motion.div
+            key={`special-popup-${shakeCount}`}
+            initial={{ opacity: 0, scale: 0.75, y: -14 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              x: [0, -8, 8, -6, 6, 0],
+            }}
+            exit={{ opacity: 0, scale: 0.85, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[86%] max-w-xs pointer-events-none"
+          >
+            <div className="pixel-box bg-[#FF2E54] text-white px-5 py-3.5 text-center">
+              <p className="font-pixel-display text-xs sm:text-sm leading-relaxed">
+                {specialPopup}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Top Pixel Header */}
       <div className="w-full flex flex-col items-center gap-2">
         <div className="pixel-box-sm bg-white px-4 py-1.5 text-center">
