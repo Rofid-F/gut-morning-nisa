@@ -1,23 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="blueHeartFav" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#2563EB" />
-    </linearGradient>
-  </defs>
   <path
-    d="M32 56C32 56 8 40.5 8 23.2C8 14.8 14.6 8.5 22.5 8.5C27.2 8.5 30.3 10.9 32 14C33.7 10.9 36.8 8.5 41.5 8.5C49.4 8.5 56 14.8 56 23.2C56 40.5 32 56 32 56Z"
-    fill="url(#blueHeartFav)"
-    stroke="#1E40AF"
-    stroke-width="3"
+    d="M32 55C32 55 9 39.5 9 23.5C9 15.5 15.2 9.5 22.8 9.5C27.2 9.5 30.2 12 32 15.2C33.8 12 36.8 9.5 41.2 9.5C48.8 9.5 55 15.5 55 23.5C55 39.5 32 55 32 55Z"
+    fill="#3B82F6"
+    stroke="#162447"
+    stroke-width="4.5"
     stroke-linejoin="round"
   />
   <path
-    d="M17 22C17 17.8 20.3 15 24 15"
+    d="M17.5 22.5C17.5 18.5 20.5 16 24 16"
     stroke="#FFFFFF"
-    stroke-width="3.5"
+    stroke-width="4"
     stroke-linecap="round"
-    opacity="0.75"
     fill="none"
   />
 </svg>

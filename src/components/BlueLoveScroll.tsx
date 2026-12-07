@@ -68,9 +68,10 @@ export default function BlueLoveScroll({
     text: string;
   } | null>(null);
 
-  // Scene 11: Upload PAP Nisa
+  // Scene 11: Upload PAP Nisa + Note
   const [papFile, setPapFile] = useState<File | null>(null);
   const [papPreviewUrl, setPapPreviewUrl] = useState<string | null>(null);
+  const [papNote, setPapNote] = useState("");
   const [uploadingPap, setUploadingPap] = useState(false);
   const [papSent, setPapSent] = useState(false);
   const [papStatus, setPapStatus] = useState<{
@@ -103,7 +104,7 @@ export default function BlueLoveScroll({
     if (!trimmed) {
       setPlanStatus({
         type: "err",
-        text: "Tulis dulu dong rencana kamu hari ini gembelll 😜",
+        text: "tulis dulu dong kegiatan kamu hari ini gembelll 😜",
       });
       return;
     }
@@ -117,7 +118,7 @@ export default function BlueLoveScroll({
           mood: "Rencana Hari Ini 📝",
           answers: [
             {
-              question_text: "haiii gembelll kamu hari ini mau ngapain ajaaa?",
+              question_text: "haiii gembelll, hari ini kamu mau ngapain ajaaa?",
               answer_text: trimmed,
               mood: "Rencana Hari Ini 📝",
             },
@@ -128,7 +129,7 @@ export default function BlueLoveScroll({
       if (!res.ok) {
         setPlanStatus({
           type: "err",
-          text: data.error || "Gagal ngirim jawaban.",
+          text: data.error || "gagal ngirim nih, coba lagi yaa.",
         });
         return;
       }
@@ -138,13 +139,13 @@ export default function BlueLoveScroll({
       setPlanStatus({
         type: "ok",
         text: data.isDemoMode
-          ? "Tercatat di mode pratinjau! 💙 (Hubungkan Supabase agar tersimpan permanen)"
-          : "Yeayy udah kekirim ke Rofid! Sekarang scroll ke bawah yaa 💙",
+          ? "udah kecatet (mode pratinjau)! 💙"
+          : "udah kekirim ke ropiddd!! lanjut scroll ke bawah yaa 💙",
       });
     } catch {
       setPlanStatus({
         type: "err",
-        text: "Koneksi error nih, coba kirim lagi yaa!",
+        text: "koneksi lagi ngadat nih, coba kirim lagi yaa!",
       });
     } finally {
       setSavingPlan(false);
@@ -168,7 +169,7 @@ export default function BlueLoveScroll({
     if (!papFile) {
       setPapStatus({
         type: "err",
-        text: "Pilih foto PAP kamu dulu dong cantikkk 🥺📸",
+        text: "pilih foto pap kamu dulu dong cantikkk 🥺📸",
       });
       return;
     }
@@ -177,6 +178,7 @@ export default function BlueLoveScroll({
     try {
       const formData = new FormData();
       formData.append("file", papFile);
+      formData.append("caption", papNote.trim());
 
       const res = await fetch("/api/pap", {
         method: "POST",
@@ -186,7 +188,7 @@ export default function BlueLoveScroll({
       if (!res.ok) {
         setPapStatus({
           type: "err",
-          text: data.error || "Gagal kirim PAP.",
+          text: data.error || "gagal ngirim pap.",
         });
         return;
       }
@@ -196,13 +198,13 @@ export default function BlueLoveScroll({
       setPapStatus({
         type: "ok",
         text: data.isDemoMode
-          ? "PAP cantik diterima di Demo Mode! 💙 (Hubungkan Supabase agar Rofid bisa lihat)"
-          : "PAP CANTIK KAMU UDAH MASUK KE ROPID!! MAKACIHHH 💙📸",
+          ? "pap cantik diterima (mode pratinjau) 💙"
+          : "pap kamu udah masuk ke ropid!! makacihh cantikkk 💙📸",
       });
     } catch {
       setPapStatus({
         type: "err",
-        text: "Gagal upload foto PAP, coba ulang ya!",
+        text: "gagal upload pap, coba ulang yaa!",
       });
     } finally {
       setUploadingPap(false);
@@ -214,36 +216,36 @@ export default function BlueLoveScroll({
       {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-1.5 origin-left bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1D4ED8] z-50"
+        className="fixed top-0 left-0 right-0 h-1.5 origin-left bg-[#2563EB] z-50 border-b border-[#162447]"
       />
 
       {/* Sticky Top Header */}
       <header className="sticky top-2 z-40 mx-auto max-w-md px-3 pt-2 flex items-center justify-between gap-2">
-        <div className="blue-glass-pill px-3.5 py-1.5">
-          <span className="text-[11px] font-bold tracking-wider text-[#1D4ED8] uppercase">
-            A Little Love To Start Your Day 💙
+        <div className="sticky-note-blue px-3 py-1 -rotate-1">
+          <span className="font-hand text-sm sm:text-base font-bold text-[#162447]">
+            buat nicaaa dari ropid 💙
           </span>
         </div>
 
         <button
           type="button"
           onClick={onToggleMusic}
-          className={`blue-bubble-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer border-2 ${
+          className={`zine-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
             isPlayingMusic
-              ? "bg-[#2563EB] border-[#1E40AF] text-white shadow-[0_4px_0_#1E40AF]"
-              : "bg-white/95 border-[#BFDBFE] text-[#1E3A8A] shadow-[0_4px_0_#93C5FD]"
+              ? "bg-[#2563EB] text-white"
+              : "bg-white text-[#162447]"
           }`}
           aria-label={isPlayingMusic ? "Jeda lagu" : "Putar lagu"}
         >
           {isPlayingMusic ? (
             <>
               <Volume2 className="w-3.5 h-3.5 animate-pulse" />
-              <span>ON</span>
+              <span>lagu on</span>
             </>
           ) : (
             <>
               <VolumeX className="w-3.5 h-3.5" />
-              <span>Lagu</span>
+              <span>lagu</span>
             </>
           )}
         </button>
@@ -259,13 +261,13 @@ export default function BlueLoveScroll({
           <motion.span
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
-            className="inline-block text-xs font-semibold text-[#2563EB]"
+            className="inline-block font-hand text-base text-[#1E3A8A]"
           >
-            scroll pelan-pelan (klik muka ropid biar salto!) ↓
+            scroll pelan-pelan yaa (pencet muka ropid biar salto!) ↓
           </motion.span>
         </motion.div>
 
-        {/* SCENE 1: SELAMAT PAGIIIII (Lompat-lompat & ganti ekspresi) */}
+        {/* SCENE 1: PAGIIIIII NICAAA */}
         <motion.section
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -281,12 +283,11 @@ export default function BlueLoveScroll({
               transition={{ type: "spring", stiffness: 200 }}
               className="mb-4"
             >
-              <span className="inline-block rounded-full bg-[#DBEAFE] px-3.5 py-1 text-xs font-bold text-[#1D4ED8] mb-2">
-                ☀️ Good Morning Sunshine
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1D4ED8] sky-title-glow">
-                SELAMAT PAGIIIII !! ☀️
-              </h2>
+              <div className="sticky-note-yellow inline-block px-5 py-2 -rotate-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#162447]">
+                  pagiiiiii nicaaa ☀️
+                </h2>
+              </div>
             </motion.div>
 
             <AnimatedRofidFace
@@ -301,7 +302,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 2: SAYANGKUUU / MY LOVE (Mutar-mutar + mini Rofid orbit) */}
+        {/* SCENE 2: SAYANGKUUU / MY LOVE */}
         <motion.section
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -317,12 +318,12 @@ export default function BlueLoveScroll({
               transition={{ type: "spring", stiffness: 200 }}
               className="mb-4"
             >
-              <span className="font-display inline-block rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-5 py-1.5 text-2xl sm:text-3xl font-bold text-white shadow-md">
-                MY LOVE 💙
+              <span className="font-hand inline-block text-2xl text-[#2563EB] zine-title-shadow">
+                my love 💙
               </span>
-              <p className="font-display mt-2 text-2xl font-bold text-[#1E3A8A] sky-title-glow">
-                SAYANGKUUU 🫶
-              </p>
+              <h2 className="font-display mt-1 text-3xl sm:text-4xl font-extrabold text-[#162447] zine-title-shadow">
+                sayangkuuu 🫶
+              </h2>
             </motion.div>
 
             <AnimatedRofidFace
@@ -350,12 +351,11 @@ export default function BlueLoveScroll({
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: false, amount: 0.3 }}
-              className="font-display text-3xl sm:text-4xl font-bold text-[#0284C7] sky-title-glow text-center mb-3"
+              className="font-display text-3xl sm:text-4xl font-extrabold text-[#1D4ED8] zine-title-shadow text-center mb-3"
             >
-              DUNIAKU 🌍✨
+              duniaku 🌍
             </motion.h2>
 
-            {/* Spinning & floating Earth above Rofid's open hands */}
             <motion.div
               animate={{ y: [0, -10, 0], rotate: [0, 360] }}
               transition={{
@@ -364,7 +364,7 @@ export default function BlueLoveScroll({
               }}
               className="relative z-20 -mb-12 flex items-center justify-center"
             >
-              <BlueEarth className="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[0_10px_18px_rgba(14,165,233,0.4)]" />
+              <BlueEarth className="w-28 h-28 sm:w-32 sm:h-32" />
             </motion.div>
 
             <AnimatedRofidFace
@@ -377,7 +377,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 4: SEMESTAKU + GALAKSI BIRU */}
+        {/* SCENE 4: SEMESTAKU */}
         <motion.section
           initial={{ opacity: 0, scale: 0.92 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -385,7 +385,8 @@ export default function BlueLoveScroll({
           transition={{ duration: 0.5 }}
           className="min-h-[86dvh] flex flex-col justify-center py-8"
         >
-          <div className="relative overflow-hidden rounded-[32px] border-2 border-[#93C5FD] bg-gradient-to-b from-[#0B1D4D] via-[#1E3A8A] to-[#0284C7] p-6 pt-7 shadow-[0_22px_50px_-14px_rgba(30,58,138,0.55)]">
+          <div className="zine-card relative overflow-hidden bg-[#10204A] p-6 pt-7">
+            <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 -rotate-1" />
             {UNIVERSE_STARS.map((star) => (
               <motion.div
                 key={star.id}
@@ -410,8 +411,8 @@ export default function BlueLoveScroll({
               <BluePlanet className="w-24 h-20" />
             </motion.div>
 
-            <h2 className="font-display relative z-20 text-center text-3xl font-bold text-[#FEF08A] drop-shadow-md">
-              SEMESTAKU 🌌🪐
+            <h2 className="font-display relative z-20 text-center text-3xl font-bold text-[#FDE047]">
+              semestaku 🌌
             </h2>
 
             <div className="mt-4 flex justify-center">
@@ -426,7 +427,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 5: HAIII GEMBELLL KAMU HARI INI MAU NGAPAIN AJAAA? */}
+        {/* SCENE 5: HAIII GEMBELLL MAU NGAPAIN AJAAA */}
         <motion.section
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -448,14 +449,13 @@ export default function BlueLoveScroll({
 
             <form
               onSubmit={handleSubmitPlan}
-              className="blue-glass-card w-full p-5 sm:p-6 z-20"
+              className="zine-card relative w-full p-5 sm:p-6 pt-7 z-20"
             >
-              <div className="rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-3 text-white mb-4 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#BAE6FD]">
-                  Pertanyaan Untuk Gembelll 💌
-                </p>
-                <h3 className="font-display mt-1 text-xl font-bold leading-snug">
-                  haiii gembelll kamu hari ini mau ngapain ajaaa? 🥺✨
+              <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 rotate-1" />
+
+              <div className="sticky-note-blue px-4 py-3 mb-4">
+                <h3 className="font-display text-lg sm:text-xl font-bold leading-snug text-[#162447]">
+                  haiii gembelll, hari ini kamu mau ngapain ajaaa? 🥺
                 </h3>
               </div>
 
@@ -463,8 +463,8 @@ export default function BlueLoveScroll({
                 rows={4}
                 value={planText}
                 onChange={(e) => setPlanText(e.target.value)}
-                placeholder="Ceritain semua kegiatan kamu hari ini di sini yaa..."
-                className="w-full rounded-2xl border-2 border-[#BFDBFE] bg-[#F8FBFF] p-3.5 text-sm sm:text-base text-[#0F2A5F] placeholder:text-[#7FA4D4] focus:border-[#2563EB] focus:bg-white focus:outline-none resize-none"
+                placeholder="ceritain dong hari ini mau ngapain aja..."
+                className="w-full rounded-xl border-2 border-[#162447] bg-[#F8FBFF] p-3.5 text-sm sm:text-base text-[#162447] placeholder:text-[#64748B] focus:bg-white focus:outline-none resize-none"
               />
 
               {planStatus && (
@@ -482,19 +482,19 @@ export default function BlueLoveScroll({
               <button
                 type="submit"
                 disabled={savingPlan}
-                className="blue-bubble-btn mt-4 w-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white py-3.5 px-4 font-display text-sm sm:text-base font-bold shadow-[0_5px_0_#1E40AF] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
+                className="zine-btn mt-4 w-full bg-[#2563EB] text-white py-3.5 px-4 font-display text-sm sm:text-base font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
               >
                 {savingPlan ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Mengirim...
+                    bentarr ngirim...
                   </>
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
                     {savedPlanText
-                      ? "Update Jawaban ke Ropid 💙"
-                      : "Kirim Jawaban ke Ropid 💌"}
+                      ? "update jawaban ke ropid 💙"
+                      : "kirim ke ropid 💌"}
                   </>
                 )}
               </button>
@@ -502,7 +502,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 6: WAHHH LUMAYAN BANYAK YAAA */}
+        {/* SCENE 6: WAHHH BANYAK JUGO YAAA */}
         <motion.section
           initial={{ opacity: 0, scale: 0.85 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -511,12 +511,12 @@ export default function BlueLoveScroll({
           className="min-h-[80dvh] flex flex-col justify-center py-8"
         >
           <div className="flex flex-col items-center text-center">
-            <div className="blue-glass-card px-6 py-4 max-w-sm mb-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold leading-snug text-[#1D4ED8]">
-                WAHHH LUMAYAN BANYAK YAAA!! 😱
+            <div className="zine-card px-6 py-4 max-w-sm mb-3">
+              <h2 className="font-display text-xl sm:text-2xl font-bold leading-snug text-[#162447]">
+                wahhh banyak jugo yaaa kegiatannya 😱
               </h2>
               {savedPlanText && (
-                <p className="mt-2 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-2 text-sm font-semibold text-[#1E3A8A]">
+                <p className="sticky-note-yellow font-hand mt-2.5 px-3 py-2 text-base text-[#162447] -rotate-1">
                   &ldquo;{savedPlanText}&rdquo;
                 </p>
               )}
@@ -533,7 +533,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 7: TAPII TENANGG */}
+        {/* SCENE 7: TAPII TENANGG AJAAA */}
         <motion.section
           initial={{ opacity: 0, x: -35 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -542,9 +542,9 @@ export default function BlueLoveScroll({
           className="min-h-[78dvh] flex flex-col justify-center py-8"
         >
           <div className="flex flex-col items-center">
-            <div className="blue-glass-pill px-6 py-3 mb-4">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1E3A8A]">
-                TAPII TENANGG... 😌✨
+            <div className="sticky-note-blue px-6 py-2.5 mb-4 rotate-1">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#162447]">
+                tapii tenangg ajaaa... 😌
               </h2>
             </div>
 
@@ -567,7 +567,8 @@ export default function BlueLoveScroll({
           transition={{ type: "spring", stiffness: 180 }}
           className="min-h-[90dvh] flex flex-col justify-center py-8"
         >
-          <div className="blue-glass-card bg-gradient-to-b from-[#DBEAFE]/90 via-white/95 to-[#FEF9C3]/85 p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+          <div className="zine-card relative bg-[#FFFDF2] p-5 sm:p-6 pt-7 flex flex-col items-center text-center">
+            <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 -rotate-2" />
             <motion.div
               animate={{ y: [0, -10, 0], rotate: [-5, 5, -5] }}
               transition={{ duration: 1.5, repeat: Infinity }}
@@ -587,34 +588,30 @@ export default function BlueLoveScroll({
             />
 
             <div className="flex flex-wrap justify-center gap-2 mt-4">
-              {[
-                "★ GANTENG MAX",
-                "★ PALING BAIK",
-                "★ SOPAN",
-                "★ SOLEH 1000%",
-              ].map((badge, i) => (
-                <motion.span
-                  key={badge}
-                  animate={{
-                    rotate: [
-                      i % 2 === 0 ? -3 : 3,
-                      i % 2 === 0 ? 3 : -3,
-                      i % 2 === 0 ? -3 : 3,
-                    ],
-                    scale: [1, 1.06, 1],
-                  }}
-                  transition={{ duration: 1.4, repeat: Infinity }}
-                  className="rounded-full bg-[#FACC15] border-2 border-[#B45309] px-3 py-1 text-[11px] font-extrabold text-[#78350F] shadow-xs"
-                >
-                  {badge}
-                </motion.span>
-              ))}
+              {["ganteng max", "baik bgt", "sopan", "soleh 1000%"].map(
+                (badge, i) => (
+                  <motion.span
+                    key={badge}
+                    animate={{
+                      rotate: [
+                        i % 2 === 0 ? -3 : 3,
+                        i % 2 === 0 ? 3 : -3,
+                        i % 2 === 0 ? -3 : 3,
+                      ],
+                    }}
+                    transition={{ duration: 1.4, repeat: Infinity }}
+                    className="sticky-note-yellow px-3 py-0.5 font-hand text-sm font-bold text-[#162447]"
+                  >
+                    ★ {badge}
+                  </motion.span>
+                )
+              )}
             </div>
 
-            <p className="font-display mt-4 text-xl sm:text-2xl font-bold leading-snug text-[#1E3A8A]">
+            <p className="font-display mt-4 text-xl sm:text-2xl font-bold leading-snug text-[#162447]">
               meeee <span className="text-[#2563EB]">ropidi</span> orang paling
               ganteng didunia, orang paling baik, paling sopan, paling
-              solehhhhh 😎✨👑
+              solehhhhh 😎👑
             </p>
           </div>
         </motion.section>
@@ -628,9 +625,9 @@ export default function BlueLoveScroll({
           className="min-h-[82dvh] flex flex-col justify-center py-8"
         >
           <div className="flex flex-col items-center text-center">
-            <div className="rounded-3xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-3.5 text-white mb-4 shadow-md border-2 border-white">
+            <div className="zine-card bg-[#2563EB] px-6 py-3.5 text-white mb-4 -rotate-1">
               <h2 className="font-display text-2xl font-bold">
-                ADA UNTUK KAMU 🫰💙
+                ada untuk kamuuu 🫰💙
               </h2>
             </div>
 
@@ -654,9 +651,9 @@ export default function BlueLoveScroll({
           className="min-h-[78dvh] flex flex-col justify-center py-8"
         >
           <div className="flex flex-col items-center text-center">
-            <div className="rounded-full bg-[#FEF08A] border-2 border-[#CA8A04] px-6 py-2.5 mb-3 shadow-sm">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#713F12]">
-                SEBELUM AKU PERGIIIII... 😳
+            <div className="sticky-note-yellow px-6 py-2.5 mb-3 -rotate-2">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#162447]">
+                ehh tunggu, sebelum aku pergiiiii... 😳
               </h2>
             </div>
 
@@ -671,7 +668,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 11: BOLEH AKU MINTA PAP KAMU GAKKKK */}
+        {/* SCENE 11: BOLEH AKU MINTA PAP KAMU GAKKKK + INPUT NOTE */}
         <motion.section
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -699,23 +696,22 @@ export default function BlueLoveScroll({
 
             <form
               onSubmit={handleSubmitPap}
-              className="blue-glass-card w-full p-5 sm:p-6 z-20"
+              className="zine-card relative w-full p-5 sm:p-6 pt-7 z-20"
             >
-              <div className="rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-3 text-white mb-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#BAE6FD]">
-                  Misi Terakhir Nica 📸
-                </p>
-                <h3 className="font-display mt-1 text-xl font-bold leading-snug">
-                  boleh aku minta pap kamu gakkkk 🥺👉👈
+              <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 rotate-1" />
+
+              <div className="sticky-note-blue px-4 py-3 mb-4">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#162447]">
+                  boleh minta pap kamu gakkkk 🥺👉👈
                 </h3>
               </div>
 
-              <label className="w-full overflow-hidden rounded-2xl flex flex-col items-center justify-center border-2 border-dashed border-[#3B82F6] bg-[#EFF6FF] p-5 text-center cursor-pointer hover:bg-[#DBEAFE]/70 transition">
+              <label className="w-full overflow-hidden rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-[#2563EB] bg-[#F4F8FF] p-5 text-center cursor-pointer hover:bg-[#E0ECFF] transition">
                 <Upload className="w-6 h-6 text-[#2563EB] shrink-0" />
-                <span className="mt-2 text-xs sm:text-sm font-bold text-[#1E3A8A] w-full max-w-full truncate block px-1">
+                <span className="mt-2 text-xs sm:text-sm font-bold text-[#162447] w-full max-w-full truncate block px-1">
                   {papFile
-                    ? `Terpilih: ${papFile.name}`
-                    : "Pilih / Ambil Foto PAP Kamu 📸"}
+                    ? `terpilih: ${papFile.name}`
+                    : "pilih / ambil pap kamu di sini 📸"}
                 </span>
                 <input
                   type="file"
@@ -726,8 +722,9 @@ export default function BlueLoveScroll({
               </label>
 
               {papPreviewUrl && (
-                <div className="mt-3 rounded-2xl border-2 border-[#BFDBFE] bg-white p-2 shadow-sm">
-                  <div className="relative h-64 w-full overflow-hidden rounded-xl bg-[#EFF6FF]">
+                <div className="relative mt-4 rounded-xl border-2 border-[#162447] bg-white p-2.5 pb-4 shadow-[4px_4px_0px_#1E3A8A]">
+                  <div className="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 h-5 w-20 -rotate-2 z-10" />
+                  <div className="relative h-64 w-full overflow-hidden rounded-lg bg-[#EFF6FF]">
                     <Image
                       src={papPreviewUrl}
                       alt="Preview PAP Nisa"
@@ -738,6 +735,20 @@ export default function BlueLoveScroll({
                   </div>
                 </div>
               )}
+
+              {/* Input note tambahan untuk PAP */}
+              <div className="mt-3">
+                <label className="font-hand text-base text-[#1E3A8A] block mb-1">
+                  tulis note buat ropid (opsional):
+                </label>
+                <textarea
+                  rows={2}
+                  value={papNote}
+                  onChange={(e) => setPapNote(e.target.value)}
+                  placeholder="misal: baru bangun nihh / jangan lupa makan yaa..."
+                  className="w-full rounded-xl border-2 border-[#162447] bg-[#F8FBFF] p-3 text-sm text-[#162447] placeholder:text-[#64748B] focus:bg-white focus:outline-none resize-none"
+                />
+              </div>
 
               {papStatus && (
                 <p
@@ -754,22 +765,22 @@ export default function BlueLoveScroll({
               <button
                 type="submit"
                 disabled={uploadingPap}
-                className="blue-bubble-btn mt-4 w-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white py-3.5 px-4 font-display text-sm sm:text-base font-bold shadow-[0_5px_0_#1E40AF] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
+                className="zine-btn mt-4 w-full bg-[#2563EB] text-white py-3.5 px-4 font-display text-sm sm:text-base font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-65"
               >
                 {uploadingPap ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Mengupload PAP...
+                    bentarr ngupload pap...
                   </>
                 ) : papSent ? (
                   <>
                     <Check className="w-4 h-4" />
-                    Kirim PAP Lagi 📸💙
+                    kirim pap lagi 📸💙
                   </>
                 ) : (
                   <>
                     <Upload className="w-4 h-4" />
-                    Kirim PAP ke Ropid 📸💙
+                    kirim pap ke ropid 📸💙
                   </>
                 )}
               </button>
@@ -789,14 +800,14 @@ export default function BlueLoveScroll({
             <motion.div
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="rounded-3xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-3.5 text-white mb-4 shadow-md border-2 border-white"
+              className="zine-card bg-[#2563EB] px-6 py-3.5 text-white mb-4 rotate-1"
             >
               <h2 className="font-display text-2xl font-bold">
-                MAKACIHH NICAAAAAA 🥰💙
+                makacihhh nicaaaaaa 🥰💙
               </h2>
               {papSent && (
-                <p className="mt-1 text-xs font-bold text-[#FEF08A]">
-                  ★ PAP KAMU CANTIK BANGETTT!! ★
+                <p className="font-hand mt-1 text-base text-[#FEF08A]">
+                  pap nya cantik bangett btw!!
                 </p>
               )}
             </motion.div>
@@ -813,7 +824,7 @@ export default function BlueLoveScroll({
           </div>
         </motion.section>
 
-        {/* SCENE 13: HAVE A NICE DAY + AUTO-PLAY LAGU */}
+        {/* SCENE 13: HAVE A NICE DAY + LAGU */}
         <motion.section
           ref={finaleRef}
           initial={{ opacity: 0, y: 40 }}
@@ -822,17 +833,19 @@ export default function BlueLoveScroll({
           transition={{ duration: 0.55 }}
           className="min-h-[90dvh] flex flex-col justify-center py-8"
         >
-          <div className="blue-glass-card p-6 flex flex-col items-center text-center">
+          <div className="zine-card relative p-6 pt-7 flex flex-col items-center text-center">
+            <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 -rotate-1" />
+
             <div className="flex items-center gap-2">
               <BlueNote className="w-6 h-6 animate-bounce" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                Final Message For Nisa
+              <span className="font-hand text-lg text-[#2563EB]">
+                satu lagu buat kamu
               </span>
               <BlueNote className="w-6 h-6 animate-bounce" />
             </div>
 
-            <h2 className="font-display mt-2 text-2xl sm:text-3xl font-bold text-[#1E3A8A]">
-              HAVE A NICE DAY!! ☀️💙
+            <h2 className="font-display mt-1 text-2xl sm:text-3xl font-bold text-[#162447]">
+              have a nice day yaa sayanggg ☀️💙
             </h2>
 
             <div className="my-3">
@@ -846,14 +859,14 @@ export default function BlueLoveScroll({
               />
             </div>
 
-            {/* Modern Blue Music Player Widget */}
-            <div className="w-full rounded-2xl border-2 border-[#BFDBFE] bg-[#EFF6FF] p-4">
+            {/* Indie cassette / player card */}
+            <div className="sticky-note-blue w-full p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-left min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                    {isPlayingMusic ? "♪ Sedang Diputar..." : "♪ Lagu Untuk Nisa"}
+                  <p className="font-hand text-sm font-bold text-[#1E3A8A]">
+                    {isPlayingMusic ? "♪ lagi mutar..." : "♪ lagu buat nisa"}
                   </p>
-                  <p className="text-sm font-bold text-[#0F2A5F] truncate">
+                  <p className="text-sm font-bold text-[#162447] truncate">
                     Stephen Sanchez — Until I Found You
                   </p>
                 </div>
@@ -861,23 +874,22 @@ export default function BlueLoveScroll({
                 <button
                   type="button"
                   onClick={onToggleMusic}
-                  className="blue-bubble-btn shrink-0 bg-[#2563EB] text-white px-4 py-2 text-xs font-bold shadow-[0_4px_0_#1E40AF] flex items-center gap-1.5 cursor-pointer"
+                  className="zine-btn shrink-0 bg-[#2563EB] text-white px-4 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   {isPlayingMusic ? (
                     <>
                       <Pause className="w-3.5 h-3.5" />
-                      Pause
+                      pause
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5" />
-                      Putar
+                      putar
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Animated blue equalizer bars */}
               <div className="mt-3 flex items-end justify-center gap-1.5 h-6">
                 {[12, 20, 14, 24, 16, 22, 10, 18].map((height, idx) => (
                   <motion.div
@@ -892,14 +904,14 @@ export default function BlueLoveScroll({
                       delay: idx * 0.08,
                       repeat: isPlayingMusic ? Infinity : 0,
                     }}
-                    className="w-2.5 rounded-full bg-gradient-to-t from-[#2563EB] to-[#38BDF8]"
+                    className="w-2.5 rounded-sm bg-[#2563EB] border border-[#162447]"
                   />
                 ))}
               </div>
 
               {musicBlocked && !isPlayingMusic && (
-                <p className="mt-2 text-xs font-bold text-[#1D4ED8]">
-                  Klik tombol Putar di atas untuk dengerin lagunya yaa 🎵💙
+                <p className="font-hand mt-2 text-sm text-[#1E3A8A]">
+                  pencet tombol putar di atas biar lagunya bunyi yaa 🎵💙
                 </p>
               )}
             </div>
@@ -907,24 +919,24 @@ export default function BlueLoveScroll({
             <button
               type="button"
               onClick={onReplayAll}
-              className="blue-bubble-btn mt-4 w-full bg-white border-2 border-[#BFDBFE] text-[#1E3A8A] py-2.5 px-4 text-xs font-bold shadow-[0_4px_0_#93C5FD] flex items-center justify-center gap-2 cursor-pointer"
+              className="zine-btn mt-4 w-full bg-white text-[#162447] py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Ulangi Dari Awal ☀️
+              ulang dari awal ☀️
             </button>
           </div>
         </motion.section>
 
-        {/* Subtle Footer */}
-        <footer className="mt-4 flex items-center justify-center gap-3 text-xs font-semibold text-[#3B82F6]">
-          <span>Love you always, Ropid 💙</span>
+        {/* Footer */}
+        <footer className="mt-4 flex items-center justify-center gap-3 font-hand text-base text-[#1E3A8A]">
+          <span>love u always, ropid 💙</span>
           <span>•</span>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1 hover:text-[#1D4ED8] transition"
+            className="inline-flex items-center gap-1 hover:text-[#2563EB] transition"
           >
             <LockKeyhole className="w-3 h-3" />
-            Admin
+            admin
           </Link>
         </footer>
       </div>

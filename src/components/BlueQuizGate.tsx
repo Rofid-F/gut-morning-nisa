@@ -173,7 +173,7 @@ export default function BlueQuizGate({
             transition={{ duration: 0.25 }}
             className="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[88%] max-w-xs pointer-events-none"
           >
-            <div className="rounded-3xl bg-[#EF4444] border-2 border-white text-white px-5 py-3.5 text-center shadow-[0_14px_30px_-8px_rgba(239,68,68,0.65)]">
+            <div className="zine-card bg-[#EF4444] text-white px-5 py-3.5 text-center">
               <p className="font-display text-sm sm:text-base font-bold leading-snug">
                 {specialPopup}
               </p>
@@ -182,16 +182,16 @@ export default function BlueQuizGate({
         )}
       </AnimatePresence>
 
-      {/* Top Glass Header */}
+      {/* Header catatan kecil */}
       <div className="w-full flex flex-col items-center gap-2">
-        <div className="blue-glass-pill px-4 py-1.5 text-center">
-          <span className="text-xs font-bold tracking-wider text-[#1D4ED8] uppercase">
-            A Little Love To Start Your Day 💙
+        <div className="sticky-note-blue px-4 py-1 -rotate-1">
+          <span className="font-hand text-base sm:text-lg text-[#162447]">
+            buat nicaaa dari ropid 💙
           </span>
         </div>
         {phase === "quiz" && (
-          <p className="text-xs font-semibold text-[#2563EB]">
-            Pertanyaan {questionIndex + 1} dari {QUIZ_QUESTIONS.length}
+          <p className="font-hand text-base text-[#1E3A8A]">
+            {questionIndex + 1} / {QUIZ_QUESTIONS.length}
           </p>
         )}
       </div>
@@ -219,19 +219,19 @@ export default function BlueQuizGate({
                 priority
               />
 
-              <div className="blue-glass-card mt-3 w-full p-6">
-                <h1 className="font-display text-2xl sm:text-3xl font-bold leading-snug text-[#1E3A8A]">
-                  Sebelum lanjut, jawab 3 pertanyaan ini dulu dongg! 💙
+              <div className="zine-card relative mt-4 w-full p-6 pt-7">
+                <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 -rotate-2" />
+                <h1 className="font-display text-2xl sm:text-3xl font-bold leading-snug text-[#162447]">
+                  bentarrr, jawab 3 pertanyaan ini dulu donggg biar boleh masuk 👀
                 </h1>
 
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={handleStartQuiz}
-                  className="blue-bubble-btn mt-5 w-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white py-3.5 px-5 font-display text-base sm:text-lg font-bold shadow-[0_6px_0_#1E40AF] cursor-pointer flex items-center justify-center gap-2"
+                  className="zine-btn mt-5 w-full bg-[#2563EB] text-white py-3.5 px-5 font-display text-base sm:text-lg font-bold cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <span>Jawab Sekarang</span>
+                  <span>gas jawab!</span>
                   <BlueHeart className="w-5 h-5" />
                 </motion.button>
               </div>
@@ -273,11 +273,9 @@ export default function BlueQuizGate({
                   wrongFlashId ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }
                 }
                 transition={{ duration: 0.35 }}
-                className="w-full rounded-[26px] bg-gradient-to-br from-[#2563EB] to-[#0284C7] px-5 py-4 text-left shadow-[0_12px_28px_-10px_rgba(37,99,235,0.55)] border-2 border-white/70"
+                className="zine-card relative w-full bg-[#2563EB] px-5 py-4 text-left"
               >
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#BAE6FD] mb-1">
-                  Soal #{questionIndex + 1}
-                </p>
+                <div className="washi-tape absolute -top-2.5 right-6 h-5 w-20 rotate-2" />
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
                   {currentQ.question}
                 </h2>
@@ -307,12 +305,12 @@ export default function BlueQuizGate({
                             : { x: 0 }
                       }
                       transition={{ duration: 0.45 }}
-                      className={`blue-bubble-btn w-full px-5 py-3.5 text-left font-semibold text-base flex items-center justify-between cursor-pointer border-2 ${
+                      className={`zine-btn w-full px-5 py-3.5 text-left font-bold text-base flex items-center justify-between cursor-pointer ${
                         isCorrect
-                          ? "bg-[#22C55E] border-[#15803D] text-white shadow-[0_5px_0_#15803D]"
+                          ? "bg-[#22C55E] text-white"
                           : isFlashingWrong
-                            ? "bg-[#EF4444] border-[#B91C1C] text-white shadow-[0_5px_0_#B91C1C]"
-                            : "bg-white/95 border-[#BFDBFE] text-[#1E3A8A] shadow-[0_5px_0_#93C5FD] hover:bg-[#EFF6FF]"
+                            ? "bg-[#EF4444] text-white"
+                            : "bg-white text-[#162447] hover:bg-[#EFF6FF]"
                       }`}
                     >
                       <span>
@@ -346,26 +344,23 @@ export default function BlueQuizGate({
                 onTapBoost={onTriggerHeart}
               />
 
-              <div className="blue-glass-card mt-3 w-full p-6">
-                <span className="inline-block rounded-full bg-[#DBEAFE] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
-                  ★ NILAI: 100 / 100 ★
-                </span>
-                <h2 className="font-display mt-3 text-2xl sm:text-3xl font-bold leading-snug text-[#1E3A8A]">
-                  keren jugo tino ni dakk 💙🔥
+              <div className="zine-card relative mt-4 w-full p-6 pt-7">
+                <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-28 rotate-1" />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold leading-snug text-[#162447]">
+                  keren jugo tino ni dakk 💙
                 </h2>
 
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => {
                     onUserInteract();
                     onTriggerHeart();
                     onUnlockStory();
                   }}
-                  className="blue-bubble-btn mt-5 w-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white py-3.5 px-4 font-display text-base font-bold shadow-[0_6px_0_#1E40AF] cursor-pointer"
+                  className="zine-btn mt-5 w-full bg-[#2563EB] text-white py-3.5 px-4 font-display text-base font-bold cursor-pointer"
                 >
-                  Buka Pesan Pagi Dari Rofid 💌
+                  lanjuttt bukaa 💌
                 </motion.button>
               </div>
             </motion.div>
@@ -373,8 +368,8 @@ export default function BlueQuizGate({
         </AnimatePresence>
       </div>
 
-      <p className="text-xs font-semibold text-[#3B82F6] text-center">
-        Khusus buat Nicaa / Nisaa / Cinutttt 💙
+      <p className="font-hand text-sm text-[#3B82F6] text-center">
+        khusus nicaa / nisaa / cinutttt 💙
       </p>
     </div>
   );
