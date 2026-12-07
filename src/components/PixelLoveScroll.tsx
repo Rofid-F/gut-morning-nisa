@@ -1006,7 +1006,7 @@ export default function PixelLoveScroll({
         >
           <div className="pixel-box bg-[#FFF5F9] p-5 flex flex-col items-center text-center">
             <span className="pixel-box-sm bg-[#E03A76] px-3 py-1 font-pixel-ui text-[10px] font-bold text-white mb-2">
-              MAAF YAA SAYANG... 🥺
+              samaaa aku minta maaf yaaa... 🥺
             </span>
             <motion.div
               animate={{ y: [0, 4, 0] }}
@@ -1024,9 +1024,8 @@ export default function PixelLoveScroll({
 
             <div className="pixel-box-sm mt-3 bg-white px-4 py-3">
               <p className="font-pixel-body text-lg sm:text-xl font-bold leading-snug text-[#7A1942]">
-                maaf banget yaa untuk semalam aku tiba-tiba menghilang tanpa
-                kabar... aku tau itu pasti bikin kamu kesel, nungguin, dan
-                kepikiran 💔
+                maaf banget yaa untuk semalam aku menghilang tanpa kabar... aku
+                tau itu pasti bikin kamu kesel, nungguin, dan kepikiran 💔
               </p>
             </div>
           </div>
@@ -1063,49 +1062,13 @@ export default function PixelLoveScroll({
 
             <div className="pixel-box-sm mt-2 bg-white px-4 py-2.5 max-w-sm">
               <p className="font-pixel-body text-base sm:text-lg font-bold text-[#7A1942]">
-                beneran gak ada niatan bikin kamu ngerasa dicuekin sama
-                sekali...
+                jujur aku bingung banget gimana mau ngomongnya...
               </p>
             </div>
           </div>
         </motion.section>
 
-        {/* SCENE 12C: BINGUNG GIMANA MAU NGOMONGNYA (Foto 1) */}
-        <motion.section
-          initial={{ opacity: 0, x: -35 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.45 }}
-          className="min-h-[80dvh] flex flex-col justify-center py-8"
-        >
-          <div className="flex flex-col items-center text-center">
-            <motion.div
-              animate={{ rotate: [-2, 2, -2], y: [0, -4, 0] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-64 h-72 sm:w-72 sm:h-80"
-            >
-              <Image
-                src="/photos/1.png"
-                alt="Rofid bingung gimana ngomongnya"
-                fill
-                unoptimized
-                className="object-contain object-bottom pixel-sticker"
-              />
-            </motion.div>
-
-            <div className="pixel-box mt-2 bg-white px-5 py-3.5 space-y-2">
-              <p className="font-pixel-body text-lg sm:text-xl font-bold leading-snug text-[#7A1942]">
-                jujur semalem aku bingung banget gimana mau ngomongnya... salah
-                aku banget gak langsung kasih kabar ke kamu 🥺💭
-              </p>
-              <p className="pixel-box-sm inline-block bg-[#FFF2F7] px-3 py-1.5 font-pixel-ui text-[10px] sm:text-xs font-bold text-[#C82362]">
-                lain kali aku janji gak ngilang gitu lagi yaa, sayang 🤞❤️
-              </p>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* SCENE 12D: JADI SEBAGAI PERMINTAAN MAAFKU KITA MAIN YOKKK (Foto 11 + Tombol Kabur) */}
+        {/* SCENE 12D: JADI SEBAGAI PENEBUSAN SALAH AKU MAU GAKKK MAIN MALAM INIIII (Foto 11 + Tombol Kabur) */}
         <motion.section
           initial={{ opacity: 0, scale: 0.92 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -1142,8 +1105,8 @@ export default function PixelLoveScroll({
             <div className="pixel-box w-full bg-white p-5 z-20 text-center">
               <div className="pixel-box-sm bg-[#E03A76] px-4 py-3 text-white mb-4">
                 <p className="font-pixel-body text-lg sm:text-xl font-bold leading-snug">
-                  biar aku bisa nebus salah aku dan bikin kamu senyum lagi...
-                  sebagai permintaan maafku, kita main yokkk 🥺💖
+                  jadi.... sebagai penebusan salah aku dan biar bikin kamu senyum
+                  lagi... mau gakkk kamu main malam iniiii🥺💖
                 </p>
               </div>
 
